@@ -1,0 +1,2918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TECH BAZAR - Premium Digital Tools</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+/* ===== RESET & BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+:root {
+  --primary: #00d4ff;
+  --primary-dark: #0099cc;
+  --secondary: #7b2cbf;
+  --dark: #0a1929;
+  --dark-light: #132f4c;
+  --light: #e0f7ff;
+  --success: #00c853;
+  --warning: #ffb300;
+  --danger: #ff3d00;
+  --gray: #8b9bb4;
+  --gray-dark: #5a6a85;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  --shadow-light: 0 5px 15px rgba(0, 212, 255, 0.2);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: all 0.3s ease;
+}
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background: linear-gradient(135deg, #0a1929 0%, #132f4c 50%, #0a1929 100%);
+  color: var(--light);
+  min-height: 100vh;
+  position: relative;
+  overflow-y: auto;
+}
+
+/* ===== BACKGROUND CIRCLES ===== */
+.bg-circle {
+  position: fixed;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, rgba(0, 212, 255, 0) 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.circle-1 {
+  top: 10%;
+  left: -100px;
+  width: 400px;
+  height: 400px;
+}
+
+.circle-2 {
+  bottom: 10%;
+  right: -150px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(123, 44, 191, 0.08) 0%, rgba(123, 44, 191, 0) 70%);
+}
+
+.circle-3 {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.05) 0%, rgba(0, 212, 255, 0) 70%);
+}
+
+.circle-4 {
+  top: 20%;
+  right: 20%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255, 179, 0, 0.08) 0%, rgba(255, 179, 0, 0) 70%);
+}
+
+/* ===== PATTERN ACCESS SYSTEM ===== */
+.pattern-feedback {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 20px 30px;
+    border-radius: var(--radius);
+    border: 2px solid var(--primary);
+    font-size: 1.2rem;
+    font-weight: 600;
+    z-index: 10002;
+    text-align: center;
+    min-width: 300px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease;
+    pointer-events: none;
+}
+
+.pattern-feedback.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.pattern-step {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    margin: 0 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    font-weight: bold;
+}
+
+.pattern-step.active {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-color: var(--primary);
+    color: white;
+}
+
+.pattern-step.completed {
+    background: var(--success);
+    border-color: var(--success);
+    color: white;
+}
+
+.pattern-step.failed {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: white;
+}
+
+/* Stats buttons with pattern access */
+.stat-item {
+    position: relative;
+    cursor: pointer;
+}
+
+.stat-item.pattern-active {
+    animation: pulse-glow 0.5s ease;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 5px rgba(0, 212, 255, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.8); }
+    100% { box-shadow: 0 0 5px rgba(0, 212, 255, 0.5); }
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== HEADER ===== */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 20px 0;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.logo-icon {
+  font-size: 2.5rem;
+  color: var(--primary);
+  filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5));
+}
+
+.logo {
+  font-size: 2.8rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+}
+
+.badge {
+  background: linear-gradient(90deg, var(--danger), var(--warning));
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tagline {
+  color: var(--gray);
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: var(--transition);
+}
+
+.stat-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.stat-item i {
+  color: var(--primary);
+}
+
+/* ===== CATEGORY NAV ===== */
+.category-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.category-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--gray);
+  padding: 10px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 500;
+}
+
+.category-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--light);
+}
+
+.category-btn.active {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: white;
+  border-color: transparent;
+  box-shadow: var(--shadow-light);
+}
+
+/* ===== SEARCH BAR ===== */
+.search-container {
+  position: relative;
+  max-width: 500px;
+  margin: 0 auto 25px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray);
+  z-index: 2;
+}
+
+.search-input {
+  width: 100%;
+  padding: 15px 20px 15px 50px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  color: var(--light);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.clear-search {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--gray);
+  cursor: pointer;
+  padding: 5px;
+  display: none;
+}
+
+.search-input:not(:placeholder-shown) + .clear-search {
+  display: block;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  flex: 1;
+}
+
+.items-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 0 10px;
+}
+
+#itemsCount {
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.sort-options select {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  color: var(--light);
+  padding: 8px 15px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.sort-options select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* ===== ITEMS GRID ===== */
+.items-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.item-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.item-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-5px);
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: var(--shadow);
+}
+
+.item-category {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.item-icon {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.item-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.item-description {
+  color: var(--gray);
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.item-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.item-price {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.currency {
+  font-size: 1rem;
+  color: var(--gray);
+}
+
+.buy-btn {
+  background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.buy-btn:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-light);
+}
+
+/* No items message */
+.no-items {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--gray);
+}
+
+.no-items i {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.no-items h3 {
+  margin-bottom: 10px;
+  color: var(--light);
+}
+
+/* ===== LOADING SPINNER ===== */
+.loading-spinner {
+  text-align: center;
+  padding: 40px;
+  display: none;
+}
+
+.spinner {
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  border-top: 4px solid var(--primary);
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===== CART INDICATOR ===== */
+.cart-indicator {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  z-index: 100;
+  transition: var(--transition);
+}
+
+.cart-indicator:hover {
+  transform: scale(1.1);
+}
+
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: var(--danger);
+  color: white;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.footer-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+
+.footer-section p {
+  color: var(--gray);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.support-wa {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.support-btn {
+  background: linear-gradient(90deg, #25D366, #128C7E);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: var(--radius-sm);
+  margin-top: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.support-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+}
+
+.copyright {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--gray-dark);
+  font-size: 0.9rem;
+}
+
+.author {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.version {
+  font-size: 0.8rem;
+  margin-top: 5px;
+  opacity: 0.7;
+}
+
+/* ===== MODAL ===== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: linear-gradient(135deg, var(--dark-light) 0%, var(--dark) 100%);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--light);
+  font-size: 1.5rem;
+}
+
+.close-modal {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--light);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.close-modal:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+}
+
+.modal-body {
+  padding: 25px;
+}
+
+/* Order Summary */
+.order-summary {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.summary-item:last-child {
+  margin-bottom: 0;
+}
+
+.summary-label {
+  color: var(--gray);
+  font-weight: 500;
+}
+
+.summary-value {
+  font-weight: 600;
+  text-align: right;
+}
+
+.price-display {
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+
+.delivery-info {
+  color: var(--success);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Payment Details */
+.payment-details {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.payment-details h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  color: var(--light);
+}
+
+.payment-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.payment-row:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.payment-label {
+  color: var(--gray);
+  font-weight: 500;
+  flex: 1;
+}
+
+.payment-value {
+  font-weight: 600;
+  color: var(--light);
+}
+
+.copy-btn-small {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--light);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.copy-btn-small:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--primary);
+}
+
+.payment-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--warning);
+  font-size: 0.9rem;
+  margin-top: 15px;
+  padding: 10px;
+  background: rgba(255, 179, 0, 0.1);
+  border-radius: var(--radius-sm);
+}
+
+/* Payment Instruction */
+.payment-instruction {
+  background: linear-gradient(90deg, rgba(0, 212, 255, 0.1), rgba(123, 44, 191, 0.1));
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.instruction-icon {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.payment-instruction p {
+  font-size: 1.1rem;
+}
+
+#paymentAmount {
+  color: var(--primary);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+/* Transaction ID Input */
+.transaction-input {
+  margin: 20px 0;
+}
+
+.transaction-input label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--light);
+  font-weight: 500;
+}
+
+.transaction-input input {
+  width: 100%;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  color: var(--light);
+  font-size: 1rem;
+}
+
+.transaction-input input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+}
+
+.transaction-note {
+  color: var(--gray);
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  flex: 1;
+  padding: 15px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1rem;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--light);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-light);
+}
+
+/* After Payment Section */
+.after-payment {
+  display: none;
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.success-message {
+  text-align: center;
+}
+
+.success-icon {
+  font-size: 3rem;
+  color: var(--success);
+  margin-bottom: 15px;
+}
+
+.success-message h3 {
+  margin-bottom: 10px;
+  color: var(--light);
+}
+
+.success-note {
+  color: var(--gray);
+  margin-bottom: 25px;
+}
+
+.key-container {
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px dashed rgba(0, 212, 255, 0.5);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.key-display {
+  font-family: 'Courier New', monospace;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  word-break: break-all;
+}
+
+.copy-key-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--light);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.copy-key-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.whatsapp-action {
+  background: rgba(37, 211, 102, 0.1);
+  border: 1px solid rgba(37, 211, 102, 0.2);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.whatsapp-action p {
+  margin-bottom: 15px;
+  color: var(--light);
+}
+
+.btn-whatsapp {
+  background: linear-gradient(90deg, #25D366, #128C7E);
+  color: white;
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+}
+
+.instructions {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  text-align: left;
+}
+
+.instructions h4 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  color: var(--primary);
+}
+
+.instructions ol {
+  padding-left: 20px;
+  color: var(--gray);
+}
+
+.instructions li {
+  margin-bottom: 8px;
+}
+
+.instructions li:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== TOAST NOTIFICATION ===== */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--dark-light);
+  color: white;
+  padding: 15px 25px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  z-index: 1001;
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-left: 4px solid var(--primary);
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* Admin Modal */
+.admin-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 10000;
+  padding: 20px;
+}
+
+.admin-modal.show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-modal-content {
+  background: linear-gradient(135deg, var(--dark-light) 0%, var(--dark) 100%);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 2px solid rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 50px rgba(0, 212, 255, 0.2);
+  animation: adminSlideUp 0.4s ease;
+}
+
+@keyframes adminSlideUp {
+  from { transform: translateY(50px) scale(0.9); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.admin-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.admin-modal-body {
+  padding: 25px;
+}
+
+.admin-form-group {
+  margin-bottom: 20px;
+}
+
+.admin-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--gray);
+  font-weight: 500;
+}
+
+.admin-form-group input,
+.admin-form-group select,
+.admin-form-group textarea {
+  width: 100%;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  color: var(--light);
+  font-size: 1rem;
+}
+
+.admin-form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.admin-form-group input:focus,
+.admin-form-group select:focus,
+.admin-form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+}
+
+.admin-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.btn-danger {
+  background: linear-gradient(90deg, var(--danger), #ff6b6b);
+}
+
+.btn-success {
+  background: linear-gradient(90deg, var(--success), #64dd17);
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 25px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 5px;
+  border-radius: var(--radius-sm);
+}
+
+.admin-tab {
+  padding: 12px 20px;
+  background: transparent;
+  border: none;
+  color: var(--gray);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  font-weight: 500;
+  flex: 1;
+  text-align: center;
+}
+
+.admin-tab.active {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: white;
+  box-shadow: var(--shadow-light);
+}
+
+.admin-tab:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.items-list {
+  margin-top: 20px;
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+}
+
+.items-list table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.items-list th,
+.items-list td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.items-list th {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  position: sticky;
+  top: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.edit-btn, .delete-btn {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.8rem;
+  border: none;
+  margin: 2px;
+  transition: var(--transition);
+  font-weight: 500;
+}
+
+.edit-btn {
+  background: linear-gradient(90deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.1));
+  color: var(--primary);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.edit-btn:hover {
+  background: linear-gradient(90deg, rgba(0, 212, 255, 0.3), rgba(0, 212, 255, 0.2));
+  transform: translateY(-1px);
+}
+
+.delete-btn {
+  background: linear-gradient(90deg, rgba(255, 61, 0, 0.2), rgba(255, 61, 0, 0.1));
+  color: var(--danger);
+  border: 1px solid rgba(255, 61, 0, 0.3);
+}
+
+.delete-btn:hover {
+  background: linear-gradient(90deg, rgba(255, 61, 0, 0.3), rgba(255, 61, 0, 0.2));
+  transform: translateY(-1px);
+}
+
+.settings-group {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.settings-group h4 {
+  margin-bottom: 15px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+}
+
+.orders-list {
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+}
+
+.orders-list table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.orders-list th,
+.orders-list td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.9rem;
+}
+
+.orders-list th {
+  color: var(--primary);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-pending {
+  background: rgba(255, 179, 0, 0.2);
+  color: var(--warning);
+  border: 1px solid rgba(255, 179, 0, 0.3);
+}
+
+.status-completed {
+  background: rgba(0, 200, 83, 0.2);
+  color: var(--success);
+  border: 1px solid rgba(0, 200, 83, 0.3);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+  
+  .logo {
+    font-size: 2.2rem;
+  }
+  
+  .stats {
+    gap: 10px;
+  }
+  
+  .stat-item {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+  }
+  
+  .items-container {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .modal-content {
+    max-height: 95vh;
+  }
+  
+  .modal-header, .modal-body {
+    padding: 20px;
+  }
+  
+  .admin-modal-content {
+    max-width: 95%;
+  }
+  
+  .admin-tabs {
+    flex-direction: column;
+  }
+  
+  .password-modal-content {
+    padding: 30px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .badge {
+    margin-top: 5px;
+  }
+  
+  .category-nav {
+    gap: 5px;
+  }
+  
+  .category-btn {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+  }
+  
+  .items-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .cart-indicator {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    font-size: 1.3rem;
+  }
+  
+  .items-list table,
+  .orders-list table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+  </style>
+</head>
+
+<body>
+  <!-- Background Circles -->
+  <div class="bg-circle circle-1"></div>
+  <div class="bg-circle circle-2"></div>
+  <div class="bg-circle circle-3"></div>
+  <div class="bg-circle circle-4"></div>
+
+  <!-- Pattern Feedback Display -->
+  <div class="pattern-feedback" id="patternFeedback">
+    <div style="margin-bottom: 15px;">
+      <i class="fas fa-lock"></i> Admin Access Pattern
+    </div>
+    <div id="patternSteps">
+      <span class="pattern-step" data-step="1">1</span>
+      <span class="pattern-step" data-step="2">2</span>
+      <span class="pattern-step" data-step="3">3</span>
+      <span class="pattern-step" data-step="4">4</span>
+      <span class="pattern-step" data-step="5">5</span>
+    </div>
+    <div id="patternMessage" style="margin-top: 15px; font-size: 0.9rem;">
+      Click buttons in correct sequence
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-container">
+        <i class="fas fa-laptop-code logo-icon"></i>
+        <h1 class="logo">TECH BAZAR</h1>
+        <span class="badge">HL</span>
+      </div>
+      <p class="tagline">Premium Digital Tools at Unbeatable Prices</p>
+      <div class="stats">
+        <div class="stat-item" data-pattern-id="1" data-pattern-name="instant-delivery">
+          <i class="fas fa-bolt"></i>
+          <span>Instant Delivery</span>
+        </div>
+        <div class="stat-item" data-pattern-id="2" data-pattern-name="secure-payment">
+          <i class="fas fa-shield-alt"></i>
+          <span>Secure Payment</span>
+        </div>
+        <div class="stat-item" data-pattern-id="3" data-pattern-name="support">
+          <i class="fas fa-headset"></i>
+          <span>24/7 Support</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tools Navigation -->
+    <nav class="category-nav">
+      <button class="category-btn active" data-category="all">
+        <i class="fas fa-th-large"></i> All Tools
+      </button>
+      <button class="category-btn" data-category="hacking">
+        <i class="fas fa-user-secret"></i> Hacking
+      </button>
+      <button class="category-btn" data-category="social">
+        <i class="fas fa-share-alt"></i> Social Media
+      </button>
+      <button class="category-btn" data-category="premium">
+        <i class="fas fa-crown"></i> Premium
+      </button>
+      <button class="category-btn" data-category="apps">
+        <i class="fas fa-mobile-alt"></i> Apps
+      </button>
+    </nav>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" class="search-input" placeholder="Search tools...">
+      <button class="clear-search" title="Clear search">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- Items Grid -->
+    <main class="main-content">
+      <div class="items-info">
+        <span id="itemsCount">Loading items...</span>
+        <div class="sort-options">
+          <select id="sortSelect">
+            <option value="default">Sort by: Default</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="items-container" id="itemsContainer">
+        <!-- Items will be dynamically loaded here -->
+      </div>
+      
+      <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+        <p>Loading tools...</p>
+      </div>
+    </main>
+
+    <!-- Cart Indicator -->
+    <div class="cart-indicator" id="cartIndicator">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count">0</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3><i class="fas fa-store"></i> TECH BAZAR</h3>
+          <p>Your trusted source for premium digital tools since 2023</p>
+        </div>
+        <div class="footer-section">
+          <h3><i class="fas fa-lock"></i> Secure Payment</h3>
+          <p>100% secure transactions via JazzCash</p>
+        </div>
+        <div class="footer-section">
+          <h3><i class="fas fa-headset"></i> Support</h3>
+          <p>Contact: <span class="support-wa">+92 3458677951</span></p>
+          <button class="support-btn" onclick="openWhatsAppSupport()">
+            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+          </button>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2026 TECH BAZAR | Made by <span class="author">TECHNICAL HASSNAIN</span></p>
+        <p class="version">v5.0.0</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-shopping-cart"></i> Checkout</h2>
+        <button class="close-modal" onclick="closeCheckout()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="order-summary">
+          <div class="summary-item">
+            <span class="summary-label">Item:</span>
+            <span class="summary-value" id="coItemName">-</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Price:</span>
+            <span class="summary-value price-display" id="coItemPrice">RS: 0</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Category:</span>
+            <span class="summary-value" id="coItemCategory">-</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Delivery:</span>
+            <span class="summary-value delivery-info">
+              <i class="fas fa-rocket"></i> Instant Digital Delivery
+            </span>
+          </div>
+        </div>
+        
+        <div class="payment-details">
+          <h3><i class="fas fa-qrcode"></i> Payment Details</h3>
+          <div class="payment-info">
+            <div class="payment-row">
+              <span class="payment-label">JazzCash Number:</span>
+              <span class="payment-value" id="jazzcashNumber">03251138959</span>
+              <button class="copy-btn-small" data-copy="03251138959">
+                <i class="far fa-copy"></i>
+              </button>
+            </div>
+            <div class="payment-row">
+              <span class="payment-label">Account Name:</span>
+              <span class="payment-value" id="jazzcashName">FATIMA_AL_ZAHRA</span>
+              <button class="copy-btn-small" data-copy="FATIMA_AL_ZAHRA">
+                <i class="far fa-copy"></i>
+              </button>
+            </div>
+            <div class="payment-note">
+              <i class="fas fa-exclamation-circle"></i>
+              Please include your username in payment reference
+            </div>
+          </div>
+        </div>
+        
+        <div class="payment-instruction">
+          <div class="instruction-icon">
+            <i class="fas fa-money-check-alt"></i>
+          </div>
+          <p>Send <strong id="paymentAmount">RS 0</strong> to the JazzCash number above</p>
+        </div>
+        
+        <!-- Transaction ID Input -->
+        <div class="transaction-input" id="transactionInputSection">
+          <label for="transactionId">Your Transaction ID/Reference:</label>
+          <input type="text" id="transactionId" placeholder="Enter your JazzCash Transaction ID">
+          <p class="transaction-note">Enter the transaction ID you received after payment</p>
+        </div>
+        
+        <div class="action-buttons">
+          <button class="btn btn-secondary" onclick="closeCheckout()">
+            <i class="fas fa-arrow-left"></i> Continue Shopping
+          </button>
+          <button class="btn btn-primary" onclick="markAsPaid()">
+            <i class="fas fa-check-circle"></i> I've Made Payment
+          </button>
+        </div>
+        
+        <!-- After Payment Section -->
+        <div class="after-payment" id="afterPaymentSection">
+          <div class="success-message">
+            <div class="success-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Payment Received!</h3>
+            <p class="success-note">Your transaction ID has been recorded. Please continue to chat with admin.</p>
+            
+            <div class="whatsapp-action">
+              <p><i class="fas fa-exclamation-triangle"></i> <strong>Important:</strong> You must confirm your payment with admin</p>
+              <button class="btn btn-whatsapp" onclick="sendToOwner()">
+                <i class="fab fa-whatsapp"></i> Continue Chat with Admin
+              </button>
+            </div>
+            
+            <div class="instructions">
+              <h4><i class="fas fa-info-circle"></i> What happens next:</h4>
+              <ol>
+                <li>Click "Continue Chat with Admin" button</li>
+                <li>WhatsApp will open with pre-filled message</li>
+                <li>Send the message along with payment screenshot</li>
+                <li>Admin will verify your transaction instantly</li>
+                <li>You'll receive your tool within minutes</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div class="admin-modal" id="adminModal">
+    <div class="admin-modal-content">
+      <div class="admin-modal-header">
+        <h2><i class="fas fa-user-secret"></i> Admin Panel</h2>
+        <button class="close-modal" onclick="closeAdminModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="admin-modal-body">
+        <!-- Admin content will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+// ===== PATTERN ACCESS SYSTEM =====
+const PATTERN_CONFIG = {
+    // Pattern: 1 (Instant Delivery) → 3 (24/7 Support) → 2 (Secure Payment) → 2 (Secure Payment) again
+    correctSequence: ['1', '3', '2', '2', '1'],
+    buttonNames: {
+        '1': 'Instant Delivery',
+        '2': 'Secure Payment', 
+        '3': '24/7 Support'
+    },
+    maxAttempts: 3,
+    resetTime: 10000,  // 10 seconds
+    timeout: 5000      // 5 seconds between clicks
+};
+
+let patternState = {
+    currentSequence: [],
+    attempts: 0,
+    isLocked: false,
+    lastClickTime: 0
+};
+
+function setupPatternAccess() {
+    // Setup stats buttons for pattern
+    document.querySelectorAll('.stat-item').forEach(button => {
+        button.addEventListener('click', handlePatternButtonClick);
+    });
+    
+    // Reset pattern every 10 seconds
+    setInterval(() => {
+        if (patternState.currentSequence.length > 0 && !patternState.isLocked) {
+            resetPattern();
+            showPatternFeedback('Pattern reset - too slow!', 'warning');
+        }
+    }, PATTERN_CONFIG.resetTime);
+}
+
+function handlePatternButtonClick(e) {
+    if (patternState.isLocked) {
+        showPatternFeedback('Pattern locked! Try again later.', 'error');
+        return;
+    }
+    
+    const button = e.currentTarget;
+    const patternId = button.getAttribute('data-pattern-id');
+    const buttonName = button.getAttribute('data-pattern-name');
+    
+    // Check if too much time passed between clicks
+    const now = Date.now();
+    if (patternState.currentSequence.length > 0 && 
+        (now - patternState.lastClickTime) > PATTERN_CONFIG.timeout) {
+        resetPattern();
+        showPatternFeedback('Too slow! Pattern reset.', 'warning');
+        return;
+    }
+    
+    patternState.lastClickTime = now;
+    
+    // Add visual feedback
+    button.classList.add('pattern-active');
+    setTimeout(() => {
+        button.classList.remove('pattern-active');
+    }, 300);
+    
+    // Add to sequence
+    patternState.currentSequence.push(patternId);
+    
+    // Update display
+    updatePatternDisplay();
+    
+    // Check if sequence is complete
+    if (patternState.currentSequence.length === PATTERN_CONFIG.correctSequence.length) {
+        checkPattern();
+    } else {
+        // Show current progress
+        const step = patternState.currentSequence.length;
+        showPatternFeedback(`Step ${step}: ${PATTERN_CONFIG.buttonNames[patternId]}`, 'info');
+    }
+}
+
+function checkPattern() {
+    const isCorrect = patternState.currentSequence.every((step, index) => 
+        step === PATTERN_CONFIG.correctSequence[index]
+    );
+    
+    if (isCorrect) {
+        // Pattern correct - grant admin access
+        showPatternFeedback('Pattern correct! Opening admin panel...', 'success');
+        setTimeout(() => {
+            showAdminPasswordModal();
+            resetPattern();
+        }, 1000);
+    } else {
+        // Pattern incorrect
+        patternState.attempts++;
+        
+        if (patternState.attempts >= PATTERN_CONFIG.maxAttempts) {
+            patternState.isLocked = true;
+            showPatternFeedback('Too many failed attempts! Locked for 30 seconds.', 'error');
+            
+            // Unlock after 30 seconds
+            setTimeout(() => {
+                patternState.isLocked = false;
+                patternState.attempts = 0;
+                showPatternFeedback('Pattern lock reset. Try again.', 'info');
+            }, 30000);
+        } else {
+            const remaining = PATTERN_CONFIG.maxAttempts - patternState.attempts;
+            showPatternFeedback(`Wrong pattern! ${remaining} attempt${remaining > 1 ? 's' : ''} left`, 'error');
+        }
+        
+        // Reset sequence after delay
+        setTimeout(() => {
+            resetPattern();
+        }, 2000);
+    }
+}
+
+function resetPattern() {
+    patternState.currentSequence = [];
+    updatePatternDisplay();
+}
+
+function updatePatternDisplay() {
+    const feedback = document.getElementById('patternFeedback');
+    const steps = document.getElementById('patternSteps');
+    const message = document.getElementById('patternMessage');
+    
+    if (!steps) return;
+    
+    // Update step indicators
+    const stepElements = steps.querySelectorAll('.pattern-step');
+    stepElements.forEach((stepEl, index) => {
+        stepEl.className = 'pattern-step';
+        
+        if (index < patternState.currentSequence.length) {
+            const isCorrect = patternState.currentSequence[index] === PATTERN_CONFIG.correctSequence[index];
+            stepEl.classList.add(isCorrect ? 'completed' : 'failed');
+        }
+    });
+    
+    // Show current progress
+    const progress = patternState.currentSequence.length;
+    const total = PATTERN_CONFIG.correctSequence.length;
+    message.textContent = `Progress: ${progress}/${total} steps`;
+    
+    // Show/hide feedback
+    if (progress > 0) {
+        feedback.classList.add('show');
+    } else {
+        feedback.classList.remove('show');
+    }
+}
+
+function showPatternFeedback(msg, type) {
+    const feedback = document.getElementById('patternFeedback');
+    const message = document.getElementById('patternMessage');
+    
+    if (!feedback || !message) return;
+    
+    message.textContent = msg;
+    message.style.color = type === 'success' ? 'var(--success)' : 
+                         type === 'error' ? 'var(--danger)' : 
+                         type === 'warning' ? 'var(--warning)' :
+                         type === 'info' ? 'var(--primary)' : 'var(--light)';
+    
+    feedback.classList.add('show');
+    
+    setTimeout(() => {
+        feedback.classList.remove('show');
+    }, 2000);
+}
+
+// ===== ADMIN PASSWORD SYSTEM =====
+const ADMIN_CONFIG = {
+    password: "HL00786",      // Admin panel ka password
+    maxAttempts: 3
+};
+
+let adminState = {
+    isAdmin: false,
+    failedAttempts: 0,
+    sessionStart: null
+};
+
+function showAdminPasswordModal() {
+    if (adminState.failedAttempts >= ADMIN_CONFIG.maxAttempts) {
+        showToast('Too many failed attempts. Try again later.', 'error');
+        return;
+    }
+    
+    const modalHTML = `
+        <div style="padding: 30px; text-align: center;">
+            <div style="font-size: 3rem; color: var(--primary); margin-bottom: 20px;">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h2 style="color: var(--light); margin-bottom: 10px;">Admin Access</h2>
+            <p style="color: var(--gray); margin-bottom: 30px;">Enter admin password to continue</p>
+            
+            <input type="password" id="adminPasswordInput" 
+                   placeholder="Enter password" 
+                   style="width: 100%; padding: 15px; margin-bottom: 25px; 
+                          background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.2); 
+                          border-radius: var(--radius-sm); color: var(--light); 
+                          font-size: 1.1rem; text-align: center;">
+            
+            <div style="display: flex; gap: 15px;">
+                <button onclick="closeAdminPassword()" 
+                        style="flex: 1; padding: 15px; background: rgba(255, 255, 255, 0.1); 
+                               border: 1px solid rgba(255, 255, 255, 0.2); border-radius: var(--radius-sm); 
+                               color: var(--light); font-weight: 600; cursor: pointer;">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button onclick="verifyAdminPassword()" 
+                        style="flex: 1; padding: 15px; background: linear-gradient(90deg, var(--primary), var(--primary-dark)); 
+                               border: none; border-radius: var(--radius-sm); color: white; 
+                               font-weight: 600; cursor: pointer;">
+                    <i class="fas fa-unlock"></i> Access
+                </button>
+            </div>
+        </div>
+    `;
+    
+    const modal = document.getElementById('adminModal');
+    modal.querySelector('.admin-modal-body').innerHTML = modalHTML;
+    modal.classList.add('show');
+    
+    // Focus on password input
+    setTimeout(() => {
+        document.getElementById('adminPasswordInput')?.focus();
+    }, 300);
+}
+
+function closeAdminPassword() {
+    document.getElementById('adminModal').classList.remove('show');
+}
+
+function verifyAdminPassword() {
+    const passwordInput = document.getElementById('adminPasswordInput');
+    if (!passwordInput) return;
+    
+    const enteredPassword = passwordInput.value.trim();
+    
+    if (enteredPassword === ADMIN_CONFIG.password) {
+        // Successful login
+        adminState.isAdmin = true;
+        adminState.failedAttempts = 0;
+        adminState.sessionStart = Date.now();
+        showToast('Admin Access Granted!', 'success');
+        loadAdminPanel();
+    } else {
+        // Failed attempt
+        adminState.failedAttempts++;
+        showToast(`Incorrect password! Attempts: ${adminState.failedAttempts}/${ADMIN_CONFIG.maxAttempts}`, 'error');
+        passwordInput.value = '';
+        passwordInput.focus();
+        
+        // Check max attempts
+        if (adminState.failedAttempts >= ADMIN_CONFIG.maxAttempts) {
+            showToast('Maximum attempts reached. Try again later.', 'error');
+            closeAdminPassword();
+        }
+    }
+}
+
+// ===== ADMIN PANEL =====
+function loadAdminPanel() {
+    const adminHTML = `
+        <div style="max-width: 100%;">
+            <!-- Admin Tabs -->
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="showAdminTab('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </button>
+                <button class="admin-tab" onclick="showAdminTab('products')">
+                    <i class="fas fa-box"></i> Products
+                </button>
+                <button class="admin-tab" onclick="showAdminTab('orders')">
+                    <i class="fas fa-shopping-cart"></i> Orders
+                </button>
+                <button class="admin-tab" onclick="showAdminTab('settings')">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+            </div>
+            
+            <!-- Admin Content -->
+            <div id="adminContent">
+                <div id="adminDashboard" class="tab-content active">
+                    <h3 style="color: var(--light); margin-bottom: 20px;">Admin Dashboard</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                        <div class="stat-item" style="flex-direction: column; text-align: center;">
+                            <i class="fas fa-box"></i>
+                            <div style="font-size: 2rem; font-weight: 800; color: var(--primary); margin: 10px 0;">${state.items.length}</div>
+                            <div>Total Products</div>
+                        </div>
+                        <div class="stat-item" style="flex-direction: column; text-align: center;">
+                            <i class="fas fa-shopping-cart"></i>
+                            <div style="font-size: 2rem; font-weight: 800; color: var(--success); margin: 10px 0;">${state.orders.length}</div>
+                            <div>Total Orders</div>
+                        </div>
+                        <div class="stat-item" style="flex-direction: column; text-align: center;">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <div style="font-size: 2rem; font-weight: 800; color: var(--warning); margin: 10px 0;">RS ${calculateTotalRevenue()}</div>
+                            <div>Total Revenue</div>
+                        </div>
+                        <div class="stat-item" style="flex-direction: column; text-align: center;">
+                            <i class="fas fa-users"></i>
+                            <div style="font-size: 2rem; font-weight: 800; color: var(--primary); margin: 10px 0;">${getTodayOrders()}</div>
+                            <div>Today's Orders</div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h4>Quick Actions</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                            <button onclick="showAdminTab('products')" class="btn-secondary">
+                                <i class="fas fa-plus-circle"></i> Add New Product
+                            </button>
+                            <button onclick="showAdminTab('orders')" class="btn-secondary">
+                                <i class="fas fa-list"></i> View All Orders
+                            </button>
+                            <button onclick="showAdminTab('settings')" class="btn-secondary">
+                                <i class="fas fa-cog"></i> System Settings
+                            </button>
+                            <button onclick="exportAdminData()" class="btn-secondary">
+                                <i class="fas fa-download"></i> Export Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Products Tab -->
+                <div id="adminProducts" class="tab-content" style="display: none;">
+                    ${getAdminProductsHTML()}
+                </div>
+                
+                <!-- Orders Tab -->
+                <div id="adminOrders" class="tab-content" style="display: none;">
+                    ${getAdminOrdersHTML()}
+                </div>
+                
+                <!-- Settings Tab -->
+                <div id="adminSettings" class="tab-content" style="display: none;">
+                    ${getAdminSettingsHTML()}
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.getElementById('adminModal').querySelector('.admin-modal-body').innerHTML = adminHTML;
+}
+
+function calculateTotalRevenue() {
+    return state.orders.reduce((sum, order) => sum + order.itemPrice, 0);
+}
+
+function getTodayOrders() {
+    const today = new Date().toDateString();
+    return state.orders.filter(order => {
+        const orderDate = new Date(order.date.split(',')[0]).toDateString();
+        return orderDate === today;
+    }).length;
+}
+
+function showAdminTab(tabName) {
+    // Hide all tabs
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.style.display = 'none';
+    });
+    
+    // Remove active from all tabs
+    document.querySelectorAll('.admin-tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    
+    // Show selected tab
+    document.getElementById(`admin${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`).style.display = 'block';
+    
+    // Activate selected tab button
+    const activeTab = document.querySelector(`.admin-tab[onclick="showAdminTab('${tabName}')"]`);
+    if (activeTab) {
+        activeTab.classList.add('active');
+    }
+}
+
+function getAdminProductsHTML() {
+    return `
+        <div>
+            <h3 style="color: var(--light); margin-bottom: 25px;">Manage Products</h3>
+            
+            <div class="settings-group">
+                <h4>Add New Product</h4>
+                <div class="admin-form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="adminProductName" placeholder="Enter product name">
+                </div>
+                <div class="admin-form-group">
+                    <label>Price (RS)</label>
+                    <input type="number" id="adminProductPrice" placeholder="Enter price">
+                </div>
+                <div class="admin-form-group">
+                    <label>Category</label>
+                    <select id="adminProductCategory">
+                        <option value="hacking">Hacking</option>
+                        <option value="social">Social Media</option>
+                        <option value="premium">Premium</option>
+                        <option value="apps">Apps</option>
+                    </select>
+                </div>
+                <div class="admin-form-group">
+                    <label>Description</label>
+                    <textarea id="adminProductDescription" placeholder="Enter product description"></textarea>
+                </div>
+                <div class="admin-form-group">
+                    <label>Icon (FontAwesome)</label>
+                    <input type="text" id="adminProductIcon" placeholder="fas fa-star" value="fas fa-star">
+                </div>
+                <div class="admin-form-actions">
+                    <button class="btn btn-success" onclick="adminAddProduct()">
+                        <i class="fas fa-plus"></i> Add Product
+                    </button>
+                    <button class="btn btn-secondary" onclick="adminResetProductForm()">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+            </div>
+            
+            <div class="settings-group">
+                <h4>Existing Products (${state.items.length})</h4>
+                <div class="items-list">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Category</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminProductsList">
+                            ${getProductsListHTML()}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function getAdminOrdersHTML() {
+    return `
+        <div>
+            <h3 style="color: var(--light); margin-bottom: 25px;">Order Management</h3>
+            
+            <div class="settings-group">
+                <h4>Recent Orders</h4>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                    <button onclick="adminExportOrders()" class="btn-secondary">
+                        <i class="fas fa-download"></i> Export Orders
+                    </button>
+                    <button onclick="adminClearOrders()" class="btn-danger">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+                <div class="orders-list">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Transaction ID</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminOrdersList">
+                            ${getOrdersListHTML()}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function getAdminSettingsHTML() {
+    return `
+        <div>
+            <h3 style="color: var(--light); margin-bottom: 25px;">System Settings</h3>
+            
+            <div class="settings-group">
+                <h4>Payment Settings</h4>
+                <div class="admin-form-group">
+                    <label>JazzCash Number</label>
+                    <input type="text" id="adminJazzcashNumber" value="${CONFIG.jazzCashNumber}">
+                </div>
+                <div class="admin-form-group">
+                    <label>Account Name</label>
+                    <input type="text" id="adminJazzcashName" value="${CONFIG.jazzCashName}">
+                </div>
+                <button class="btn btn-primary" onclick="adminSavePaymentSettings()">
+                    <i class="fas fa-save"></i> Save Payment Settings
+                </button>
+            </div>
+            
+            <div class="settings-group">
+                <h4>WhatsApp Settings</h4>
+                <div class="admin-form-group">
+                    <label>WhatsApp Number</label>
+                    <input type="text" id="adminWhatsappNumber" value="${CONFIG.ownerWhatsApp}">
+                </div>
+                <div class="admin-form-group">
+                    <label>Support Message</label>
+                    <textarea id="adminSupportMessage">${CONFIG.supportMessage}</textarea>
+                </div>
+                <button class="btn btn-primary" onclick="adminSaveWhatsAppSettings()">
+                    <i class="fas fa-save"></i> Save WhatsApp Settings
+                </button>
+            </div>
+            
+            <div class="settings-group">
+                <h4>Security Settings</h4>
+                <div class="admin-form-group">
+                    <label>Change Admin Password</label>
+                    <input type="password" id="adminNewPassword" placeholder="New password (max 8 chars)">
+                </div>
+                <button class="btn btn-primary" onclick="adminSaveSecuritySettings()">
+                    <i class="fas fa-save"></i> Save Security Settings
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+function getProductsListHTML() {
+    if (state.items.length === 0) {
+        return '<tr><td colspan="4" style="text-align: center; color: var(--gray);">No products found</td></tr>';
+    }
+    
+    return state.items.map(item => `
+        <tr>
+            <td>${item.name}</td>
+            <td>RS ${item.price}</td>
+            <td><span class="item-category">${item.category}</span></td>
+            <td>
+                <button class="edit-btn" onclick="adminEditProduct(${item.id})">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="delete-btn" onclick="adminDeleteProduct(${item.id})">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+function getOrdersListHTML() {
+    if (state.orders.length === 0) {
+        return '<tr><td colspan="5" style="text-align: center; color: var(--gray);">No orders yet</td></tr>';
+    }
+    
+    return state.orders.map(order => `
+        <tr>
+            <td>${order.date}</td>
+            <td>${order.itemName}</td>
+            <td>RS ${order.itemPrice}</td>
+            <td><code>${order.transactionId || 'N/A'}</code></td>
+            <td><span class="status-badge ${order.status === 'Completed' ? 'status-completed' : 'status-pending'}">${order.status}</span></td>
+        </tr>
+    `).join('');
+}
+
+// ===== ADMIN FUNCTIONS =====
+function adminAddProduct() {
+    if (!adminState.isAdmin) return;
+    
+    const name = document.getElementById('adminProductName').value.trim();
+    const price = parseInt(document.getElementById('adminProductPrice').value);
+    const category = document.getElementById('adminProductCategory').value;
+    const description = document.getElementById('adminProductDescription').value.trim();
+    const icon = document.getElementById('adminProductIcon').value.trim() || "fas fa-star";
+    
+    if (!name || !price || !description) {
+        showToast('Please fill all required fields', 'warning');
+        return;
+    }
+    
+    const newId = state.items.length > 0 ? Math.max(...state.items.map(i => i.id)) + 1 : 1;
+    const newItem = {
+        id: newId,
+        name,
+        price,
+        category,
+        description,
+        icon
+    };
+    
+    state.items.push(newItem);
+    saveItems();
+    filterItems();
+    
+    // Update products list
+    document.getElementById('adminProductsList').innerHTML = getProductsListHTML();
+    
+    showToast(`"${name}" added successfully!`, 'success');
+    adminResetProductForm();
+}
+
+function adminEditProduct(productId) {
+    if (!adminState.isAdmin) return;
+    
+    const item = state.items.find(i => i.id === productId);
+    if (!item) return;
+    
+    // Fill form with item data
+    document.getElementById('adminProductName').value = item.name;
+    document.getElementById('adminProductPrice').value = item.price;
+    document.getElementById('adminProductCategory').value = item.category;
+    document.getElementById('adminProductDescription').value = item.description;
+    document.getElementById('adminProductIcon').value = item.icon;
+    
+    // Change button to update
+    const addBtn = document.querySelector('.btn-success');
+    addBtn.innerHTML = '<i class="fas fa-save"></i> Update Product';
+    addBtn.onclick = function() { adminUpdateProduct(productId); };
+    
+    showAdminTab('products');
+}
+
+function adminUpdateProduct(productId) {
+    if (!adminState.isAdmin) return;
+    
+    const name = document.getElementById('adminProductName').value.trim();
+    const price = parseInt(document.getElementById('adminProductPrice').value);
+    const category = document.getElementById('adminProductCategory').value;
+    const description = document.getElementById('adminProductDescription').value.trim();
+    const icon = document.getElementById('adminProductIcon').value.trim() || "fas fa-star";
+    
+    if (!name || !price || !description) {
+        showToast('Please fill all required fields', 'warning');
+        return;
+    }
+    
+    const itemIndex = state.items.findIndex(i => i.id === productId);
+    if (itemIndex !== -1) {
+        state.items[itemIndex] = {
+            id: productId,
+            name,
+            price,
+            category,
+            description,
+            icon
+        };
+        
+        saveItems();
+        filterItems();
+        
+        // Update products list
+        document.getElementById('adminProductsList').innerHTML = getProductsListHTML();
+        
+        // Reset button
+        const addBtn = document.querySelector('.btn-success');
+        addBtn.innerHTML = '<i class="fas fa-plus"></i> Add Product';
+        addBtn.onclick = function() { adminAddProduct(); };
+        
+        showToast(`"${name}" updated successfully!`, 'success');
+        adminResetProductForm();
+    }
+}
+
+function adminDeleteProduct(productId) {
+    if (!adminState.isAdmin) return;
+    
+    if (!confirm('Are you sure you want to delete this product?')) {
+        return;
+    }
+    
+    state.items = state.items.filter(item => item.id !== productId);
+    saveItems();
+    filterItems();
+    
+    // Update products list
+    document.getElementById('adminProductsList').innerHTML = getProductsListHTML();
+    
+    showToast('Product deleted successfully', 'success');
+}
+
+function adminResetProductForm() {
+    document.getElementById('adminProductName').value = '';
+    document.getElementById('adminProductPrice').value = '';
+    document.getElementById('adminProductDescription').value = '';
+    document.getElementById('adminProductIcon').value = 'fas fa-star';
+    
+    // Reset button
+    const addBtn = document.querySelector('.btn-success');
+    if (addBtn) {
+        addBtn.innerHTML = '<i class="fas fa-plus"></i> Add Product';
+        addBtn.onclick = function() { adminAddProduct(); };
+    }
+}
+
+function adminExportOrders() {
+    if (!adminState.isAdmin) return;
+    
+    const dataStr = JSON.stringify(state.orders, null, 2);
+    const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+    const exportFileName = `techbazar_orders_${new Date().toISOString().split('T')[0]}.json`;
+    
+    const linkElement = document.createElement('a');
+    linkElement.setAttribute('href', dataUri);
+    linkElement.setAttribute('download', exportFileName);
+    linkElement.click();
+    
+    showToast('Orders exported successfully', 'success');
+}
+
+function adminClearOrders() {
+    if (!adminState.isAdmin) return;
+    
+    if (!confirm('Are you sure you want to clear all orders?')) {
+        return;
+    }
+    
+    state.orders = [];
+    saveOrders();
+    document.getElementById('adminOrdersList').innerHTML = getOrdersListHTML();
+    
+    showToast('All orders cleared', 'success');
+}
+
+function adminSavePaymentSettings() {
+    if (!adminState.isAdmin) return;
+    
+    CONFIG.jazzCashNumber = document.getElementById('adminJazzcashNumber').value.trim();
+    CONFIG.jazzCashName = document.getElementById('adminJazzcashName').value.trim();
+    saveSettings();
+    
+    showToast('Payment settings updated!', 'success');
+}
+
+function adminSaveWhatsAppSettings() {
+    if (!adminState.isAdmin) return;
+    
+    CONFIG.ownerWhatsApp = document.getElementById('adminWhatsappNumber').value.trim();
+    CONFIG.supportMessage = document.getElementById('adminSupportMessage').value.trim();
+    saveSettings();
+    
+    showToast('WhatsApp settings updated!', 'success');
+}
+
+function adminSaveSecuritySettings() {
+    if (!adminState.isAdmin) return;
+    
+    const newPassword = document.getElementById('adminNewPassword').value.trim();
+    if (newPassword && newPassword.length <= 8) {
+        ADMIN_CONFIG.password = newPassword;
+        document.getElementById('adminNewPassword').value = '';
+        showToast('Password updated successfully!', 'success');
+    } else if (newPassword.length > 8) {
+        showToast('Password must be 8 characters or less', 'warning');
+    }
+}
+
+function exportAdminData() {
+    if (!adminState.isAdmin) return;
+    
+    const data = {
+        items: state.items,
+        orders: state.orders,
+        settings: CONFIG,
+        exportDate: new Date().toISOString()
+    };
+    
+    const dataStr = JSON.stringify(data, null, 2);
+    const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+    const exportFileName = `techbazar_backup_${new Date().toISOString().split('T')[0]}.json`;
+    
+    const linkElement = document.createElement('a');
+    linkElement.setAttribute('href', dataUri);
+    linkElement.setAttribute('download', exportFileName);
+    linkElement.click();
+    
+    showToast('Full data backup exported', 'success');
+}
+
+function closeAdminModal() {
+    document.getElementById('adminModal').classList.remove('show');
+}
+
+// ===== MAIN APPLICATION =====
+const STORAGE_KEYS = {
+    ITEMS: 'techBazarItems_v5',
+    SETTINGS: 'techBazarSettings_v5',
+    ORDERS: 'techBazarOrders_v5',
+    CART: 'techBazarCart_v5'
+};
+
+let CONFIG = {
+    ownerWhatsApp: "03251138959",
+    jazzCashNumber: "03251138959",
+    jazzCashName: "FATIMA_AL_ZAHRA",
+    fixedKey: "Sindhi_On_Top_110",
+    supportMessage: "Hello, I need help with TECH BAZAR.",
+    currency: "RS"
+};
+
+let state = {
+    items: [],
+    filteredItems: [],
+    cart: [],
+    orders: [],
+    selectedItem: null,
+    currentCategory: 'all',
+    searchQuery: '',
+    sortOption: 'default'
+};
+
+// ===== INITIALIZATION =====
+document.addEventListener('DOMContentLoaded', function() {
+    initializeApp();
+});
+
+function initializeApp() {
+    loadSettings();
+    loadItems();
+    loadOrders();
+    filterItems();
+    setupEventListeners();
+    loadCart();
+    setupPatternAccess();
+}
+
+// ===== SETTINGS MANAGEMENT =====
+function loadSettings() {
+    const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+    if (savedSettings) {
+        try {
+            const settings = JSON.parse(savedSettings);
+            CONFIG = { ...CONFIG, ...settings };
+        } catch (e) {
+            console.error('Error loading settings:', e);
+        }
+    }
+}
+
+function saveSettings() {
+    localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(CONFIG));
+}
+
+// ===== ITEMS MANAGEMENT =====
+function loadItems() {
+    const savedItems = localStorage.getItem(STORAGE_KEYS.ITEMS);
+    
+    if (savedItems) {
+        try {
+            state.items = JSON.parse(savedItems);
+        } catch (e) {
+            console.error('Error loading items:', e);
+            loadDefaultItems();
+        }
+    } else {
+        loadDefaultItems();
+    }
+}
+
+function loadDefaultItems() {
+    state.items = [
+        { id: 1, name: "FAHAD-X TOOLKIT", price: 500, category: "hacking", description: "Complete hacking toolkit with premium features", icon: "fas fa-tools" },
+        { id: 2, name: "DEVILE-X TOOLKIT", price: 350, category: "hacking", description: "Advanced penetration testing toolkit", icon: "fas fa-user-secret" },
+        { id: 3, name: "TELEGRAM TRICK BOTS", price: 200, category: "social", description: "Automated bots for Telegram with premium tricks", icon: "fab fa-telegram" },
+        { id: 4, name: "WHATSAPP HACK", price: 300, category: "hacking", description: "WhatsApp account recovery and security tools", icon: "fab fa-whatsapp" },
+        { id: 5, name: "PHONE HACK", price: 400, category: "hacking", description: "Mobile device security testing tools", icon: "fas fa-mobile-alt" },
+        { id: 6, name: "TIKTOK UK METHODE", price: 300, category: "social", description: "UK region unlocking method for TikTok", icon: "fab fa-tiktok" },
+        { id: 7, name: "TOOLKIT MAKING", price: 2000, category: "premium", description: "Learn to create your own hacking toolkits", icon: "fas fa-code" },
+        { id: 8, name: "FREE LIKES & SHARES", price: 250, category: "social", description: "Get unlimited likes and shares on social media", icon: "fas fa-heart" },
+        { id: 9, name: "LOCATION HACK", price: 200, category: "hacking", description: "GPS spoofing and location privacy tools", icon: "fas fa-map-marker-alt" },
+        { id: 10, name: "WHATSAPP FULL SIZE DP APK", price: 100, category: "apps", description: "View full-size WhatsApp profile pictures", icon: "fas fa-image" },
+        { id: 11, name: "FULL EDITING BUNDLE", price: 280, category: "apps", description: "Complete photo and video editing package", icon: "fas fa-edit" },
+        { id: 12, name: "TIKTOK UK ACC", price: 200, category: "social", description: "Pre-made UK TikTok accounts", icon: "fas fa-user-circle" },
+        { id: 13, name: "PHONE RESET APK", price: 200, category: "apps", description: "Advanced phone reset and optimization tool", icon: "fas fa-redo-alt" },
+        { id: 14, name: "PRANK APK", price: 150, category: "apps", description: "Collection of fun prank applications", icon: "fas fa-laugh" },
+        { id: 15, name: "WHATSAPP CRASH", price: 250, category: "hacking", description: "WhatsApp vulnerability testing tool", icon: "fas fa-bug" },
+        { id: 16, name: "CAPCUT PRO", price: 200, category: "apps", description: "Unlocked CapCut Pro with all premium features", icon: "fas fa-video" },
+        { id: 17, name: "YOUTUBE PREMIUM", price: 250, category: "premium", description: "YouTube Premium account access", icon: "fab fa-youtube" },
+        { id: 18, name: "NETFLIX PREMIUM", price: 200, category: "premium", description: "Netflix Premium subscription", icon: "fas fa-film" },
+        { id: 19, name: "CAMERA HACK", price: 150, category: "hacking", description: "Camera security testing tools", icon: "fas fa-camera" },
+        { id: 20, name: "INSTAGRAM GROWTH TOOL", price: 350, category: "social", description: "Auto-growth tool for Instagram followers", icon: "fab fa-instagram" }
+    ];
+    
+    saveItems();
+}
+
+function saveItems() {
+    localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(state.items));
+}
+
+// ===== ORDERS MANAGEMENT =====
+function loadOrders() {
+    const savedOrders = localStorage.getItem(STORAGE_KEYS.ORDERS);
+    if (savedOrders) {
+        try {
+            state.orders = JSON.parse(savedOrders);
+        } catch (e) {
+            console.error('Error loading orders:', e);
+            state.orders = [];
+        }
+    }
+}
+
+function saveOrders() {
+    localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
+}
+
+function addOrder(item, transactionId) {
+    const order = {
+        id: Date.now(),
+        date: new Date().toLocaleString(),
+        itemName: item.name,
+        itemPrice: item.price,
+        transactionId: transactionId,
+        status: 'Pending'
+    };
+    
+    state.orders.unshift(order);
+    saveOrders();
+}
+
+// ===== RENDER FUNCTIONS =====
+function renderItems() {
+    const container = document.getElementById('itemsContainer');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+    
+    container.innerHTML = '';
+    loadingSpinner.style.display = 'block';
+    
+    setTimeout(() => {
+        loadingSpinner.style.display = 'none';
+        
+        if (state.filteredItems.length === 0) {
+            container.innerHTML = `
+                <div class="no-items">
+                    <i class="fas fa-search fa-3x"></i>
+                    <h3>No tools found</h3>
+                    <p>Try changing your search or filter criteria</p>
+                </div>
+            `;
+            return;
+        }
+        
+        const itemsHTML = state.filteredItems.map(item => createItemCard(item)).join('');
+        container.innerHTML = itemsHTML;
+        
+        attachBuyButtonListeners();
+        
+    }, 300);
+}
+
+function createItemCard(item) {
+    return `
+        <div class="item-card ${item.category}" data-id="${item.id}">
+            <div class="item-category">${item.category}</div>
+            <div class="item-icon">
+                <i class="${item.icon}"></i>
+            </div>
+            <h3 class="item-name">${item.name}</h3>
+            <p class="item-description">${item.description}</p>
+            <div class="item-footer">
+                <div class="item-price">
+                    <span class="currency">${CONFIG.currency}</span>
+                    ${item.price}
+                </div>
+                <button class="buy-btn" data-id="${item.id}">
+                    <i class="fas fa-shopping-cart"></i> BUY NOW
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+// ===== EVENT HANDLERS =====
+function setupEventListeners() {
+    // Category filter buttons
+    document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            state.currentCategory = this.dataset.category;
+            filterItems();
+        });
+    });
+    
+    // Search input
+    const searchInput = document.querySelector('.search-input');
+    searchInput.addEventListener('input', function() {
+        state.searchQuery = this.value.toLowerCase();
+        filterItems();
+        
+        const clearBtn = document.querySelector('.clear-search');
+        clearBtn.style.display = this.value ? 'block' : 'none';
+    });
+    
+    // Clear search button
+    document.querySelector('.clear-search').addEventListener('click', function() {
+        searchInput.value = '';
+        state.searchQuery = '';
+        filterItems();
+        this.style.display = 'none';
+    });
+    
+    // Sort select
+    document.getElementById('sortSelect').addEventListener('change', function() {
+        state.sortOption = this.value;
+        filterItems();
+    });
+    
+    // Cart indicator
+    document.getElementById('cartIndicator').addEventListener('click', function() {
+        if (state.cart.length > 0) {
+            showToast('Cart feature coming soon!', 'info');
+        } else {
+            showToast('Your cart is empty', 'info');
+        }
+    });
+    
+    // Support button
+    document.querySelector('.support-btn')?.addEventListener('click', openWhatsAppSupport);
+}
+
+function attachBuyButtonListeners() {
+    document.querySelectorAll('.buy-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const itemId = parseInt(this.dataset.id);
+            const item = state.items.find(i => i.id === itemId);
+            if (item) {
+                openCheckout(item);
+            }
+        });
+    });
+}
+
+// ===== FILTER & SORT =====
+function filterItems() {
+    let filtered = [...state.items];
+    
+    if (state.currentCategory !== 'all') {
+        filtered = filtered.filter(item => item.category === state.currentCategory);
+    }
+    
+    if (state.searchQuery) {
+        filtered = filtered.filter(item => 
+            item.name.toLowerCase().includes(state.searchQuery) ||
+            item.description.toLowerCase().includes(state.searchQuery)
+        );
+    }
+    
+    filtered = sortItems(filtered, state.sortOption);
+    
+    state.filteredItems = filtered;
+    renderItems();
+    updateItemsCount();
+}
+
+function sortItems(items, option) {
+    const sorted = [...items];
+    
+    switch(option) {
+        case 'price-low':
+            return sorted.sort((a, b) => a.price - b.price);
+        case 'price-high':
+            return sorted.sort((a, b) => b.price - a.price);
+        case 'name':
+            return sorted.sort((a, b) => a.name.localeCompare(b.name));
+        default:
+            return sorted;
+    }
+}
+
+function updateItemsCount() {
+    const count = state.filteredItems.length;
+    const total = state.items.length;
+    const element = document.getElementById('itemsCount');
+    
+    if (state.currentCategory === 'all' && !state.searchQuery) {
+        element.textContent = `Showing ${count} tools`;
+    } else {
+        element.textContent = `Showing ${count} of ${total} tools`;
+    }
+}
+
+// ===== CHECKOUT FUNCTIONS =====
+function openCheckout(item) {
+    state.selectedItem = item;
+    
+    document.getElementById('coItemName').textContent = item.name;
+    document.getElementById('coItemPrice').textContent = `${CONFIG.currency} ${item.price}`;
+    document.getElementById('coItemCategory').textContent = item.category.toUpperCase();
+    document.getElementById('paymentAmount').textContent = `${CONFIG.currency} ${item.price}`;
+    
+    document.getElementById('jazzcashNumber').textContent = CONFIG.jazzCashNumber;
+    document.getElementById('jazzcashName').textContent = CONFIG.jazzCashName;
+    
+    document.getElementById('afterPaymentSection').style.display = 'none';
+    document.getElementById('transactionInputSection').style.display = 'block';
+    document.getElementById('transactionId').value = '';
+    
+    document.getElementById('checkoutModal').classList.add('show');
+    
+    addToCart(item);
+}
+
+function closeCheckout() {
+    document.getElementById('checkoutModal').classList.remove('show');
+}
+
+function markAsPaid() {
+    const transactionId = document.getElementById('transactionId').value.trim();
+    
+    if (!transactionId) {
+        showToast('Please enter your transaction ID', 'warning');
+        document.getElementById('transactionId').focus();
+        return;
+    }
+    
+    if (!state.selectedItem) return;
+    
+    addOrder(state.selectedItem, transactionId);
+    
+    document.getElementById('afterPaymentSection').style.display = 'block';
+    document.getElementById('transactionInputSection').style.display = 'none';
+    
+    const successSection = document.getElementById('afterPaymentSection');
+    successSection.scrollIntoView({ behavior: 'smooth' });
+    
+    showToast('Transaction recorded successfully!', 'success');
+}
+
+function sendToOwner() {
+    if (!state.selectedItem) return;
+    
+    const item = state.selectedItem;
+    const transactionId = document.getElementById('transactionId').value.trim();
+    
+    const message = `*TECH BAZAR - NEW ORDER* 🔥
+
+📦 *Order Details:*
+• Product: ${item.name}
+• Price: ${CONFIG.currency} ${item.price}
+• Category: ${item.category.toUpperCase()}
+• Transaction ID: ${transactionId}
+• Date: ${new Date().toLocaleString()}
+
+💳 *Payment Confirmation*
+I have made the payment of ${CONFIG.currency} ${item.price} via JazzCash.
+
+📸 Payment screenshot is attached for verification.
+
+✅ Please verify and send the product as soon as possible.
+
+Thank you!
+- TECH BAZAR Customer`;
+
+    const phone = CONFIG.ownerWhatsApp.startsWith('0') ? 
+                  '92' + CONFIG.ownerWhatsApp.substring(1) : 
+                  CONFIG.ownerWhatsApp;
+    
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+    
+    showToast('Opening WhatsApp with admin...', 'success');
+}
+
+// ===== CART FUNCTIONS =====
+function addToCart(item) {
+    const existing = state.cart.find(i => i.id === item.id);
+    if (!existing) {
+        state.cart.push({...item, quantity: 1});
+        saveCart();
+        updateCartIndicator();
+        showToast(`${item.name} added to cart`, 'success');
+    }
+}
+
+function loadCart() {
+    const saved = localStorage.getItem(STORAGE_KEYS.CART);
+    if (saved) {
+        try {
+            state.cart = JSON.parse(saved);
+            updateCartIndicator();
+        } catch (e) {
+            console.error('Error loading cart:', e);
+            state.cart = [];
+        }
+    }
+}
+
+function saveCart() {
+    localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+}
+
+function updateCartIndicator() {
+    const count = state.cart.length;
+    const indicator = document.querySelector('.cart-count');
+    indicator.textContent = count;
+    
+    document.getElementById('cartIndicator').style.display = count > 0 ? 'flex' : 'none';
+}
+
+// ===== UTILITY FUNCTIONS =====
+function showToast(message, type = 'info') {
+    const toast = document.getElementById('toast');
+    
+    let icon = 'ℹ️';
+    if (type === 'success') icon = '✅';
+    if (type === 'error') icon = '❌';
+    if (type === 'warning') icon = '⚠️';
+    
+    toast.innerHTML = `${icon} ${message}`;
+    toast.classList.add('show');
+    
+    setTimeout(() => {
+        toast.classList.remove('show');
+    }, 3000);
+}
+
+function openWhatsAppSupport() {
+    const message = CONFIG.supportMessage;
+    const phone = CONFIG.ownerWhatsApp.startsWith('0') ? 
+                  '92' + CONFIG.ownerWhatsApp.substring(1) : 
+                  CONFIG.ownerWhatsApp;
+    
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+}
+  </script>
+</body>
+</html>
